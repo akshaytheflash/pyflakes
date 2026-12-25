@@ -626,6 +626,22 @@ class TestTypeAnnotations(TestCase):
             return None
         """)
 
+    def test_annotated_type_typing_alias_with_string_args(self):
+        self.flakes("""
+        from typing import Annotated as WithSchema
+
+        def f(x: WithSchema[int, '> 0']) -> None:
+            return None
+        """)
+
+    def test_annotated_type_typing_extensions_alias_with_string_args(self):
+        self.flakes("""
+        from typing_extensions import Annotated as WithSchema
+
+        def f(x: WithSchema[int, '> 0']) -> None:
+            return None
+        """)
+
     def test_annotated_type_typing_with_string_args_in_union(self):
         self.flakes("""
         from typing import Annotated, Union
